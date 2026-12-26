@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football Player Career Stats</title>
+<meta name="apple-mobile-web-app-title" content="Football Stats">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='black'/%3E%3Ccircle cx='90' cy='80' r='42' fill='white'/%3E%3Cpolygon points='90,58 108,71 101,92 79,92 72,71' fill='black'/%3E%3Cpath d='M90 58V40M108 71L126 64M101 92L114 108M79 92L66 108M72 71L54 64' stroke='black' stroke-width='5' fill='none'/%3E%3Ctext x='90' y='158' font-family='Georgia' font-size='26' fill='white' text-anchor='middle' letter-spacing='4'%3EFS%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='black'/%3E%3Ccircle cx='90' cy='80' r='42' fill='white'/%3E%3Cpolygon points='90,58 108,71 101,92 79,92 72,71' fill='black'/%3E%3Cpath d='M90 58V40M108 71L126 64M101 92L114 108M79 92L66 108M72 71L54 64' stroke='black' stroke-width='5' fill='none'/%3E%3Ctext x='90' y='158' font-family='Georgia' font-size='26' fill='white' text-anchor='middle' letter-spacing='4'%3EFS%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #fff; color: #111; }
+  header { background: #000; color: #fff; padding: 40px 20px 28px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 38px; letter-spacing: 6px; text-transform: uppercase; font-weight: 400; }
+  header p { margin: 0 0 22px; color: #bbb; font-style: italic; }
+  .search { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .search input { padding: 14px; width: 290px; max-width: 90vw; border: 2px solid #fff; background: #000; color: #fff; font-size: 16px; font-family: inherit; }
+  .search input::placeholder { color: #888; }
+  .search button { padding: 14px 28px; border: 2px solid #fff; background: #fff; color: #000; font-weight: bold; font-size: 16px; font-family: inherit; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
+  .toggle { color: #bbb; font-size: 14px; font-family: Arial, sans-serif; }
+  .toggle input { transform: scale(1.3); margin-right: 8px; }
+  main { max-width: 1050px; margin: 30px auto; padding: 0 16px; }
+  .card { border: 2px solid #000; padding: 22px; margin-bottom: 24px; background: #fff; }
+  .card.dark { background: #000; color: #fff; }
+  .card h3 { margin: 0 0 16px; text-transform: uppercase; letter-spacing: 3px; font-size: 15px; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 8px; }
+  .profile { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .profile img { width: 150px; height: 150px; object-fit: cover; filter: grayscale(100%); border: 2px solid #000; }
+  .profile h2 { margin: 0 0 8px; font-size: 30px; font-weight: 400; }
+  .muted { color: #666; font-family: Arial, sans-serif; font-size: 14px; margin: 2px 0; }
+  .dark .muted { color: #aaa; }
+  .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; border: 1px solid #fff; }
+  .stat { padding: 20px 10px; text-align: center; border: 1px solid #444; font-family: Arial, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #ccc; }
+  .stat .num { display: block; font-family: Georgia, serif; font-size: 40px; color: #fff; letter-spacing: 0; margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 14px; }
+  th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #ccc; }
+  th { text-transform: uppercase; letter-spacing: 1px; font-size: 12px; border-bottom: 2px solid #000; }
+  #status { text-align: center; padding: 24px; font-style: italic; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } header h1 { font-size: 26px; } }
+  .win { background: #000; color: #fff; font-weight: bold; }
+  .cmp td:nth-child(2), .cmp td:nth-child(3), .cmp th:nth-child(2), .cmp th:nth-child(3) { text-align: center; }
+  ul.honours { margin: 0; padding-left: 20px; font-family: Arial, sans-serif; font-size: 14px; columns: 2; column-gap: 30px; }
+  ul.honours li { margin-bottom: 6px; break-inside: avoid; }
+  @media (max-width: 760px) { ul.honours { columns: 1; } }
+  .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .badge { border: 2px solid #000; padding: 14px; text-align: center; font-family: Arial, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .badge b { display: block; font-family: Georgia, serif; font-size: 32px; letter-spacing: 0; }
+  h4 { font-family: Arial, sans-serif; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; margin: 18px 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Football Career Stats</h1>
+  <p>Goals, assists, leagues, trophies and awards</p>
+  <div class="search">
+    <input id="q1" placeholder="Search a player, e.g. Lionel Messi" />
+    <input id="q2" placeholder="Second player, e.g. Cristiano Ronaldo" style="display:none" />
+    <button id="go">Search</button>
+  </div>
+  <label class="toggle"><input type="checkbox" id="cmp">Compare two players</label>
+</header>
+<main>
+  <div id="status" class="muted">Search for a player to see their career stats.</div>
+  <div id="result"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const API = 'https://en.wikipedia.org/w/api.php';
+const WD = 'https://www.wikidata.org/w/api.php';
+
+$('go').onclick = run;
+$('q1').addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+$('q2').addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+$('cmp').onchange = () => {
+  $('q2').style.display = $('cmp').checked ? 'block' : 'none';
+  $('q1').placeholder = $('cmp').checked ? 'First player' : 'Search a player, e.g. Lionel Messi';
+};
+
+async function wiki(params) {
+  const url = API + '?format=json&origin=*&' + new URLSearchParams(params).toString();
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('Wikipedia returned an error. Try again in a moment.');
+  return r.json();
+}
+
+async function wikidata(params) {
+  const url = WD + '?format=json&origin=*&' + new URLSearchParams(params).toString();
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('Wikidata returned an error.');
+  return r.json();
+}
+
+async function run() {
+  const n1 = $('q1').value.trim();
+  const n2 = $('q2').value.trim();
+  const compare = $('cmp').checked;
+  if (!n1 || (compare && !n2)) {
+    $('status').textContent = compare ? 'Enter both player names.' : 'Enter a player name.';
+    return;
+  }
+  $('result').innerHTML = '';
+  $('status').textContent = 'Searching...';
+  try {
+    if (compare) {
+      const [a, b] = await Promise.all([loadPlayer(n1), loadPlayer(n2)]);
+      $('result').innerHTML = renderCompare(a, b);
+    } else {
+      const a = await loadPlayer(n1);
+      $('result').innerHTML = renderSingle(a);
+    }
+    $('status').textContent = '';
+  } catch (err) {
+    $('status').textContent = err.message || 'Something went wrong. Check your internet connection and try again.';
+  }
+}
+
+function clean(s) { return (s || '').replace(/\[.*?\]/g, '').replace(/\s+/g, ' ').trim(); }
+
+async function loadPlayer(name) {
+  const found = await wiki({ action: 'query', list: 'search', srsearch: name + ' footballer' });
+  const hits = (found.query && found.query.search) || [];
+  if (!hits.length) throw new Error('No player found for "' + name + '". Try the full name.');
+  const title = hits[0].title;
+
+  const info = await wiki({ action: 'query', prop: 'pageimages|description|pageprops', piprop: 'thumbnail', pithumbsize: '300', titles: title });
+  const pg = Object.values(info.query.pages)[0];
+  const photo = pg.thumbnail ? pg.thumbnail.source : '';
+  const desc = pg.description || '';
+  const qid = pg.pageprops ? pg.pageprops.wikibase_item : null;
+
+  const page = await wiki({ action: 'parse', prop: 'text', page: title, redirects: '1' });
+  const doc = new DOMParser().parseFromString(page.parse.text['*'], 'text/html');
+
+  const box = {};
+  doc.querySelectorAll('table.infobox tr').forEach(tr => {
+    const th = tr.querySelector('th'), td = tr.querySelector('td');
+    if (th && td) box[th.textContent.trim().toLowerCase()] = td.textContent.trim();
+  });
+
+  const career = parseCareer(doc);
+  const intl = parseInternational(doc, box);
+
+  // Honours: try the main article, then the player's separate honours pages, then Wikidata.
+  let honours = parseHonours(doc);
+  if (honours.total === 0) honours = await honoursFromSubpages(page.parse.title);
+  let awards = [];
+  if (qid) { try { awards = await awardsFromWikidata(qid); } catch (e) { awards = []; } }
+  honours = mergeAwards(honours, awards);
+
+  const p = {
+    name: page.parse.title,
+    photo,
+    desc,
+    position: clean((box['position(s)'] || box['position'] || '').split('\n')[0]),
+    team: clean((box['current team'] || '').split('\n')[0]),
+    born: clean(box['date of birth'] || '').replace(/\(age.*$/i, '').trim(),
+    height: clean(box['height'] || '').split('(')[0].trim()
+  };
+  return { p, career, intl, honours, title: page.parse.title };
+}
+
+async function honoursFromSubpages(playerTitle) {
+  // Famous players often have pages like "List of Lionel Messi records and achievements" or "Cristiano Ronaldo career statistics".
+  const queries = [
+    'List of ' + playerTitle + ' records and achievements',
+    playerTitle + ' honours',
+    playerTitle + ' awards and honours'
+  ];
+  for (const q of queries) {
+    try {
+      const s = await wiki({ action: 'query', list: 'search', srsearch: q, srlimit: '3' });
+      const results = (s.query && s.query.search) || [];
+      const match = results.find(r => /records and achievements|honou?rs|awards/i.test(r.title) && r.title.includes(playerTitle.split(' ').slice(-1)[0]));
+      if (!match) continue;
+      const pg = await wiki({ action: 'parse', prop: 'text', page: match.title, redirects: '1' });
+      const d = new DOMParser().parseFromString(pg.parse.text['*'], 'text/html');
+      const h = parseHonoursLoose(d);
+      if (h.total > 0) return h;
+    } catch (e) { /* try next */ }
+  }
+  return { groups: [], total: 0 };
+}
+
+async function awardsFromWikidata(qid) {
+  // P166 = award received.
+  const ent = await wikidata({ action: 'wbgetentities', ids: qid, props: 'claims' });
+  const claims = ent.entities[qid].claims.P166 || [];
+  const ids = [...new Set(claims.map(c => c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value && c.mainsnak.datavalue.value.id).filter(Boolean))];
+  if (!ids.length) return [];
+  const names = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const chunk = ids.slice(i, i + 50);
+    const lab = await wikidata({ action: 'wbgetentities', ids: chunk.join('|'), props: 'labels', languages: 'en' });
+    chunk.forEach(id => { const l = lab.entities[id] && lab.entities[id].labels && lab.entities[id].labels.en; if (l) names.push(l.value); });
+  }
+  return names;
+}
+
+function mergeAwards(honours, awards) {
+  if (!awards.length) return honours;
+  const have = new Set(honours.groups.flatMap(g => g.items.map(i => i.toLowerCase())));
+  const extra = awards.filter(a => ![...have].some(h => h.includes(a.toLowerCase())));
+  if (!extra.length) return honours;
+  const groups = honours.groups.slice();
+  groups.push({ name: 'Individual awards (Wikidata)', items: extra });
+  return { groups, total: groups.reduce((s, g) => s + g.items.length, 0) };
+}
+
+function parseCareer(doc) {
+  const tables = [...doc.querySelectorAll('table.wikitable')];
+  let table = null;
+  for (const t of tables) {
+    const head = t.textContent.toLowerCase();
+    if (head.includes('season') && head.includes('club') && head.includes('league') && head.includes('apps')) { table = t; break; }
+  }
+  const leagues = {};
+  const clubs = {};
+  let totalApps = 0, totalGoals = 0, totalAssists = 0, hasAssists = false;
+  let bestSeason = null;
+  if (table) {
+    const headerCells = [...table.querySelectorAll('tr')].slice(0, 3)
+      .flatMap(tr => [...tr.children].map(c => c.textContent.trim().toLowerCase()));
+    hasAssists = headerCells.some(h => h.startsWith('assist'));
+    let lastClub = '';
+    for (const tr of table.querySelectorAll('tr')) {
+      const cells = [...tr.children].map(c => c.textContent.trim());
+      if (cells.length < 5) continue;
+      if (/total/i.test(cells[0])) continue;
+      const seasonIdx = cells.findIndex(c => /^\d{4}[–-]\d{2,4}$/.test(c) || /^\d{4}$/.test(c));
+      if (seasonIdx < 0) continue;
+      if (seasonIdx > 0 && cells[seasonIdx - 1]) lastClub = cells[seasonIdx - 1];
+      const season = cells[seasonIdx];
+      const division = cells[seasonIdx + 1];
+      const apps = parseInt(cells[seasonIdx + 2]);
+      const goals = parseInt(cells[seasonIdx + 3]);
+      const assists = hasAssists ? parseInt(cells[seasonIdx + 4]) : NaN;
+      if (isNaN(apps) || isNaN(goals) || !division) continue;
+      if (!leagues[division]) leagues[division] = { seasons: 0, apps: 0, goals: 0, assists: 0 };
+      leagues[division].seasons += 1;
+      leagues[division].apps += apps;
+      leagues[division].goals += goals;
+      if (!clubs[lastClub]) clubs[lastClub] = { apps: 0, goals: 0 };
+      clubs[lastClub].apps += apps;
+      clubs[lastClub].goals += goals;
+      totalApps += apps;
+      totalGoals += goals;
+      if (!isNaN(assists)) { leagues[division].assists += assists; totalAssists += assists; }
+      if (!bestSeason || goals > bestSeason.goals) bestSeason = { season, club: lastClub, goals, division };
+    }
+  }
+  return { leagues, clubs, totalApps, totalGoals, totalAssists, hasAssists, bestSeason };
+}
+
+function parseInternational(doc, box) {
+  let caps = null, goals = null, team = '';
+  const rows = [...doc.querySelectorAll('table.infobox tr')];
+  let inIntl = false;
+  for (const tr of rows) {
+    const text = tr.textContent.trim();
+    if (/international career/i.test(text)) { inIntl = true; continue; }
+    if (/managerial career|medal record/i.test(text)) inIntl = false;
+    if (inIntl) {
+      const cells = [...tr.children].map(c => c.textContent.trim());
+      const nums = cells.filter(c => /^\d+\s*\(\d+\)$/.test(c));
+      if (nums.length && caps === null) {
+        const m = nums[0].match(/(\d+)\s*\((\d+)\)/);
+        caps = parseInt(m[1]); goals = parseInt(m[2]);
+        team = cells.find(c => c && !/^\d/.test(c) && !/\(/.test(c)) || '';
+      }
+    }
+  }
+  return { caps, goals, team: clean(team) };
+}
+
+function parseHonours(doc) {
+  const groups = [];
+  const heads = [...doc.querySelectorAll('h2, h3')];
+  const start = heads.find(h => /^honou?rs/i.test(h.textContent.trim()));
+  if (!start) return { groups, total: 0 };
+  let node = start.closest('.mw-heading') || start;
+  node = node.nextElementSibling;
+  let current = null;
+  while (node) {
+    if (node.matches('h2, .mw-heading2')) break;
+    if (node.matches('h3, h4, .mw-heading3, .mw-heading4')) {
+      current = { name: clean(node.textContent.replace(/\[edit\]/g, '')), items: [] };
+      groups.push(current);
+    } else if (node.matches('ul')) {
+      if (!current) { current = { name: 'Honours', items: [] }; groups.push(current); }
+      node.querySelectorAll(':scope > li').forEach(li => current.items.push(clean(li.textContent)));
+    }
+    node = node.nextElementSibling;
+  }
+  const filtered = groups.filter(g => g.items.length);
+  return { groups: filtered, total: filtered.reduce((s, g) => s + g.items.length, 0) };
+}
+
+function parseHonoursLoose(doc) {
+  // For records/achievements pages: collect every list under any heading that mentions honours, trophies or awards.
+  const groups = [];
+  const heads = [...doc.querySelectorAll('h2, h3, h4')];
+  let inside = false;
+  heads.forEach(h => {
+    const name = clean(h.textContent.replace(/\[edit\]/g, ''));
+    if (h.matches('h2')) inside = /honou?rs|trophies|awards|titles|achievements/i.test(name);
+    if (!inside && !/honou?rs|trophies|awards|titles/i.test(name)) return;
+    const items = [];
+    let n = h.closest('.mw-heading') || h;
+    n = n.nextElementSibling;
+    while (n && !n.matches('h2, h3, h4, .mw-heading')) {
+      if (n.matches('ul')) n.querySelectorAll(':scope > li').forEach(li => items.push(clean(li.textContent)));
+      n = n.nextElementSibling;
+    }
+    if (items.length) groups.push({ name, items });
+  });
+  return { groups, total: groups.reduce((s, g) => s + g.items.length, 0) };
+}
+
+function ratio(c) { return c.totalApps ? (c.totalGoals / c.totalApps).toFixed(2) : '-'; }
+function assistText(c) { return c.hasAssists ? c.totalAssists : 'N/A'; }
+
+function profileCard(p) {
+  return `
+    <div class="card profile">
+      ${p.photo ? `<img src="${p.photo}" alt="${p.name}">` : ''}
+      <div>
+        <h2>${p.name}</h2>
+        <div class="muted">${p.desc}</div>
+        ${p.position ? `<div class="muted">Position: ${p.position}</div>` : ''}
+        <div class="muted">Current team: ${p.team || 'Unknown'}</div>
+        <div class="muted">Born: ${p.born || 'Unknown'}</div>
+        ${p.height ? `<div class="muted">Height: ${p.height}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function totalsCard(c, intl) {
+  const best = c.bestSeason ? `${c.bestSeason.goals}<span style="font-size:12px"> in ${c.bestSeason.season}</span>` : '-';
+  return `
+    <div class="card dark">
+      <h3>Career totals (league games)</h3>
+      <div class="totals">
+        <div class="stat"><span class="num">${c.totalGoals}</span>Club goals</div>
+        <div class="stat"><span class="num">${assistText(c)}</span>Assists</div>
+        <div class="stat"><span class="num">${ratio(c)}</span>Goals per game</div>
+        <div class="stat"><span class="num">${Object.keys(c.clubs).length}</span>Clubs</div>
+        <div class="stat"><span class="num">${Object.keys(c.leagues).length}</span>Leagues</div>
+        <div class="stat"><span class="num">${best}</span>Best season</div>
+        <div class="stat"><span class="num">${intl.goals !== null ? intl.goals : 'N/A'}</span>International goals</div>
+        <div class="stat"><span class="num">${intl.caps !== null ? intl.caps : 'N/A'}</span>International caps</div>
+      </div>
+    </div>`;
+}
+
+function clubTable(c) {
+  const rows = Object.entries(c.clubs)
+    .sort((a, b) => b[1].goals - a[1].goals)
+    .map(([club, s]) => `<tr><td>${club}</td><td>${s.goals}</td><td>${s.apps ? (s.goals / s.apps).toFixed(2) : '-'}</td></tr>`)
+    .join('');
+  return rows ? `<h4>Goals by club (league)</h4><table><tr><th>Club</th><th>Goals</th><th>Per game</th></tr>${rows}</table>` : '';
+}
+
+function leagueTable(c, title) {
+  const rows = Object.entries(c.leagues)
+    .sort((a, b) => b[1].goals - a[1].goals)
+    .map(([lg, s]) => `<tr><td>${lg}</td><td>${s.seasons}</td><td>${s.goals}</td><td>${c.hasAssists ? s.assists : 'N/A'}</td></tr>`)
+    .join('');
+  return `
+    <div class="card">
+      <h3>Time in each league</h3>
+      ${rows ? `<table><tr><th>League</th><th>Seasons</th><th>Goals</th><th>Assists</th></tr>${rows}</table>` : '<p class="muted">No league breakdown was found for this player.</p>'}
+      ${clubTable(c)}
+      <p class="muted" style="margin-top:14px">Source: Wikipedia article "${title}". Assists show N/A when the article does not list them.</p>
+    </div>`;
+}
+
+function honoursCard(h) {
+  if (!h.groups.length) {
+    return `<div class="card"><h3>Trophies and awards</h3><p class="muted">No honours were found for this player on Wikipedia or Wikidata.</p></div>`;
+  }
+  const individual = h.groups.filter(g => /individual|award|wikidata/i.test(g.name));
+  const indCount = individual.reduce((s, g) => s + g.items.length, 0);
+  const teamCount = h.total - indCount;
+  const badges = `
+    <div class="badges">
+      <div class="badge"><b>${h.total}</b>Total honours</div>
+      <div class="badge"><b>${teamCount}</b>Team trophies</div>
+      <div class="badge"><b>${indCount}</b>Individual awards</div>
+    </div>`;
+  const lists = h.groups.map(g => `<h4>${g.name}</h4><ul class="honours">${g.items.map(i => `<li>${i}</li>`).join('')}</ul>`).join('');
+  return `<div class="card"><h3>Trophies and awards</h3>${badges}${lists}</div>`;
+}
+
+function renderSingle({ p, career, intl, honours, title }) {
+  return profileCard(p) + totalsCard(career, intl) + honoursCard(honours) + leagueTable(career, title);
+}
+
+function renderCompare(A, B) {
+  const a = A.career, b = B.career;
+  const pick = (x, y) => [x > y ? 'win' : '', y > x ? 'win' : ''];
+  const num = v => (typeof v === 'number' && !isNaN(v)) ? v : null;
+  const row = (label, x, y, show1, show2) => {
+    const nx = num(x), ny = num(y);
+    const [c1, c2] = (nx !== null && ny !== null) ? pick(nx, ny) : ['', ''];
+    return `<tr><td>${label}</td><td class="${c1}">${show1 !== undefined ? show1 : x}</td><td class="${c2}">${show2 !== undefined ? show2 : y}</td></tr>`;
+  };
+  const bothAssists = a.hasAssists && b.hasAssists;
+  const rows = [
+    row('Club goals', a.totalGoals, b.totalGoals),
+    bothAssists ? row('Assists', a.totalAssists, b.totalAssists) : row('Assists', null, null, assistText(a), assistText(b)),
+    row('Goals per game', parseFloat(ratio(a)) || 0, parseFloat(ratio(b)) || 0, ratio(a), ratio(b)),
+    row('Clubs', Object.keys(a.clubs).length, Object.keys(b.clubs).length),
+    row('Leagues played in', Object.keys(a.leagues).length, Object.keys(b.leagues).length),
+    row('Best season goals', a.bestSeason ? a.bestSeason.goals : null, b.bestSeason ? b.bestSeason.goals : null, a.bestSeason ? a.bestSeason.goals : '-', b.bestSeason ? b.bestSeason.goals : '-'),
+    row('International goals', A.intl.goals, B.intl.goals, A.intl.goals !== null ? A.intl.goals : 'N/A', B.intl.goals !== null ? B.intl.goals : 'N/A'),
+    row('International caps', A.intl.caps, B.intl.caps, A.intl.caps !== null ? A.intl.caps : 'N/A', B.intl.caps !== null ? B.intl.caps : 'N/A'),
+    row('Total honours', A.honours.total, B.honours.total)
+  ].join('');
+  return `
+    <div class="grid2">${profileCard(A.p)}${profileCard(B.p)}</div>
+    <div class="card">
+      <h3>Head to head</h3>
+      <table class="cmp"><tr><th>Stat</th><th>${A.p.name}</th><th>${B.p.name}</th></tr>${rows}</table>
+      <p class="muted">Black cells mark the higher number. Club stats are league games only.</p>
+    </div>
+    <div class="grid2">${honoursCard(A.honours)}${honoursCard(B.honours)}</div>
+    <div class="grid2">${leagueTable(a, A.title)}${leagueTable(b, B.title)}</div>`;
+}
+</script>
+</body>
+</html>
